@@ -6,7 +6,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Intro } from './components/Intro';
 import { Navbar } from './components/Navbar';
-import { Projects } from './components/Projects';
+import { ProjectsReader } from './components/ProjectsReader';
 import { Skills } from './components/Skills';
 
 // The intro plays on a tab's first visit only; refreshing the page skips it.
@@ -70,7 +70,7 @@ export function App() {
         <main>
           <Hero onReplayIntro={replayIntro} replayRef={replayRef} />
           <Experience />
-          <Projects />
+          <ProjectsReader />
           <Skills />
           <About />
           <Contact />

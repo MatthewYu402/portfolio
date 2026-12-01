@@ -1,10 +1,14 @@
+import type { ReactNode } from 'react';
+
 interface SectionHeaderProps {
   number: string;
   title: string;
   id: string;
+  /** Extra content shown at the right end of the header, after the rule. */
+  children?: ReactNode;
 }
 
-export function SectionHeader({ number, title, id }: SectionHeaderProps) {
+export function SectionHeader({ number, title, id, children }: SectionHeaderProps) {
   return (
     <header className="section-header">
       <span className="section-header__num" aria-hidden="true">
@@ -14,6 +18,7 @@ export function SectionHeader({ number, title, id }: SectionHeaderProps) {
         {title}
       </h2>
       <div className="section-header__rule" aria-hidden="true" />
+      {children}
     </header>
   );
 }
