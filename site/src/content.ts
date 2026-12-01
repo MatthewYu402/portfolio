@@ -157,18 +157,6 @@ export const projects: Project[] = [
     sourceUrl: 'https://github.com/MatthewYu402/LeetCode-Tracker',
   },
   {
-    title: 'Spotify KPI Dashboard',
-    kind: 'Analytics dashboard',
-    // TODO: add a screenshot once there's something to show. Until then a placeholder frame is shown.
-    summary:
-      'A full-stack analytics dashboard that turns your personal Spotify Extended Streaming History into interactive highlights.',
-    details:
-      'It surfaces listening trends, top artists and tracks, average session length, discovery ratio, skip rates, and genre breakdowns, all filterable by week, month, year, or custom date range.',
-    stack: ['Python', 'Django', 'TypeScript', 'React', 'PostgreSQL'],
-    sourceUrl: 'https://github.com/MatthewYu402/spotify-kpi-dashboard',
-    inProgress: true,
-  },
-  {
     title: 'CHIP-8 Emulator',
     kind: 'Emulator',
     image: {
@@ -181,6 +169,18 @@ export const projects: Project[] = [
     details: 'This project serves to be a deep dive into C++ object oriented design and low-level computer systems.',
     stack: ['C++20', 'SDL2', 'Make'],
     sourceUrl: 'https://github.com/MatthewYu402/CHIP-8',
+  },
+  {
+    title: 'Spotify KPI Dashboard',
+    kind: 'Analytics dashboard',
+    // TODO: add a screenshot once there's something to show. Until then a placeholder frame is shown.
+    summary:
+      'A full-stack analytics dashboard that turns your personal Spotify Extended Streaming History into interactive highlights.',
+    details:
+      'It surfaces listening trends, top artists and tracks, average session length, discovery ratio, skip rates, and genre breakdowns, all filterable by week, month, year, or custom date range.',
+    stack: ['Python', 'Django', 'TypeScript', 'React', 'PostgreSQL'],
+    sourceUrl: 'https://github.com/MatthewYu402/spotify-kpi-dashboard',
+    inProgress: true,
   },
 ];
 
