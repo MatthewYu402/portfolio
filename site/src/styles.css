@@ -549,111 +549,8 @@ a:hover {
   transform: translateX(3px);
 }
 
-/* 6. Projects ------------------------------------------------------------ */
-.project {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  height: 100%;
-}
-
-.project--a { padding: 40px 28px 28px; }
-.project--b { padding: 28px 28px 28px 40px; }
-.project--c { padding: 28px 28px 44px; }
-.project--d { padding: 28px 48px 28px 28px; }
-
-.project__shot {
-  position: relative;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.project--c .project__shot {
-  height: 220px;
-}
-
-.project__shot img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project__shot-tone {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--ink) 1px, transparent 1.4px);
-  background-size: 8px 8px;
-  opacity: 0.18;
-}
-
-.project--b .project__shot-tone {
-  background-image: radial-gradient(var(--ink) 1.2px, transparent 1.6px);
-  -webkit-mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
-  mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
-  opacity: 0.5;
-}
-
-.project--c .project__shot-tone {
-  opacity: 0.12;
-}
-
-.project__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.project__title {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.project--c .project__title,
-.project--d .project__title {
-  font-size: 24px;
-}
-
-.project__year {
-  flex-shrink: 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.project__desc {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--body);
-}
-
-.project__foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.project__stack {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.project__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-
+/* 6. Projects (chapter reader) ------------------------------------------- */
+/* Shared with Experience's "Visit site" link. */
 .project__link {
   display: inline-flex;
   align-items: center;
@@ -663,21 +560,317 @@ a:hover {
   font-size: 14px;
 }
 
-.project--next {
-  justify-content: flex-end;
-  min-height: 380px;
+.reader {
+  --turn-hover: 180ms ease-out;
 }
 
-.project__next {
-  font-size: 64px;
-  line-height: 1;
-  color: var(--accent);
+.reader__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
 }
 
-.chip-bg {
-  align-self: flex-start;
-  padding: 4px 8px;
+.reader__counter {
+  margin: 0 6px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  color: var(--ink);
   background: var(--panel);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    transform var(--turn-hover),
+    box-shadow var(--turn-hover);
+}
+
+.reader__btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+/* Stage: every chapter sits in the same grid cell, so the stage is as tall as the
+   tallest chapter and nothing shifts or clips when the page turns. */
+.reader__stage {
+  display: grid;
+  margin: 64px 0 72px;
+  /* Leave vertical drags to the browser so swiping up/down still scrolls the page. */
+  touch-action: pan-y;
+}
+
+.chapter {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chapter.is-current {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chapter:focus {
+  outline: none;
+}
+
+.chapter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 8px;
+}
+
+.chapter__frame {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  background: var(--panel);
+  border: 4px solid var(--ink);
+  overflow: hidden;
+}
+
+.chapter__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chapter__tag,
+.chapter__badge {
+  position: absolute;
+  top: 0;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--panel);
+}
+
+.chapter__tag {
+  left: 0;
+  background: var(--ink);
+}
+
+.chapter__badge {
+  right: 0;
+  background: var(--accent);
+}
+
+.chapter__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: var(--panel);
+  background-image: radial-gradient(rgb(14 14 14 / 0.18) 1px, transparent 1.4px);
+  background-size: 10px 10px;
+}
+
+.chapter__placeholder-chip {
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+
+.chapter__body {
+  min-width: 0;
+}
+
+.chapter__kind {
+  margin: 0 0 14px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.chapter__title {
+  margin: 0;
+  font-size: 68px;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.chapter__bar {
+  width: 72px;
+  height: 6px;
+  margin: 18px 0 22px;
+  background: var(--accent);
+  transform: skewX(-40deg);
+  transform-origin: left;
+}
+
+.chapter__summary {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.chapter__details {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.chapter__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter__stack li {
+  padding: 5px 10px;
+  font-weight: 500;
+  font-size: 13px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+
+.chapter__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 16px;
+}
+
+.chapter__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration-thickness: 2px;
+}
+
+/* Tablet: two columns leave the screenshot too small next to the text, so stack early. */
+@media (max-width: 959px) {
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+/* "All chapters" strip */
+.reader__toc {
+  padding-top: 28px;
+  border-top: 4px solid var(--ink);
+}
+
+.reader__toc-label {
+  margin: 0 0 16px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.reader__thumbs {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  padding: 0 0 10px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  opacity: 0.55;
+  transition:
+    opacity var(--turn-hover),
+    transform var(--turn-hover);
+}
+
+.thumb[aria-current='true'] {
+  opacity: 1;
+  border-bottom-color: var(--accent);
+}
+
+.thumb:hover,
+.thumb:focus-visible {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.thumb__frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.thumb__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.thumb__placeholder {
+  display: block;
+  height: 100%;
+  background-image: radial-gradient(rgb(14 14 14 / 0.25) 1px, transparent 1.4px);
+  background-size: 8px 8px;
+}
+
+.thumb__label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.thumb__num {
+  margin-right: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--accent-text);
 }
 
 /* 7. Experience ---------------------------------------------------------- */
@@ -1249,15 +1442,36 @@ a:hover {
     min-height: 420px;
   }
 
-  .project--a,
-  .project--b,
-  .project--c,
-  .project--d {
-    padding: 28px 20px 32px;
+  .reader__stage {
+    margin: 32px 0 48px;
   }
 
-  .project__shot {
-    height: 200px;
+  .chapter {
+    gap: 28px;
+  }
+
+  .chapter__title {
+    font-size: 52px;
+  }
+
+  /* Thumbnails become a swipeable row; the row scrolls, the page doesn't. */
+  .reader__thumbs {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding: 4px 2px 6px;
+    margin: -4px -2px 0;
+  }
+
+  .reader__thumbs li {
+    flex: 0 0 120px;
+    scroll-snap-align: start;
+  }
+
+  .thumb__label {
+    font-size: 13px;
   }
 
   .job,
@@ -1344,8 +1558,17 @@ a:hover {
   .nav-link::after,
   .nav-link__num,
   .replay__icon,
-  .btn {
+  .btn,
+  .reader__btn,
+  .thumb {
     transition: none !important;
+  }
+
+  /* No hover lifts; the offset shadow stays as a static hover cue. */
+  .reader__btn:hover,
+  .thumb:hover,
+  .thumb:focus-visible {
+    transform: none;
   }
 
   /* Keep the offset layer as a static focus/hover cue, but drop all scaling. */

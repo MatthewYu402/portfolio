@@ -24,13 +24,6 @@ export interface Photo {
   height: number;
   /** CSS object-position, for photos cropped into a different panel shape. */
   focus?: string;
-  /**
-   * 'contain' shows the whole image instead of cropping it to fill the panel.
-   * Pair it with `backdrop` so any space around the image matches its edges.
-   */
-  fit?: 'cover' | 'contain';
-  /** Colour behind the image, seen around it when `fit` is 'contain'. */
-  backdrop?: string;
 }
 
 export interface CaptionedPhoto extends Photo {
@@ -43,19 +36,36 @@ export interface Link {
   href: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  /**
+   * Colour behind the image in its 16:10 frame (white by default). Shown as bars
+   * when the image isn't 16:10, so match it to the image's own edges.
+   */
+  backdrop?: string;
+}
+
 export interface Project {
   title: string;
-  year?: string;
-  description: string;
+  /** Type of project, e.g. "Web app", "Game", "CLI tool". Shown above the title. */
+  kind: string;
+  /** The main one or two sentences: what it is and what it does. */
+  summary: string;
+  /** Smaller text under the summary that goes into how it works. */
+  details?: string;
   stack: string[];
-  /** Link to a case study or live demo. Leave empty to hide the "View case" link. */
-  href?: string;
-  /** Text for the `href` link. Defaults to "View case". */
-  hrefLabel?: string;
-  /** GitHub repository URL. Leave empty to hide the "GitHub repo" link. */
-  repo?: string;
-  screenshot?: Photo;
-  /** Renders the project as the "NEXT!" panel for work that's still in progress. */
+  /** Shown uncropped in a 16:10 frame. Leave empty for a placeholder frame. */
+  image?: ProjectImage;
+  /** Thumbnail for the "All chapters" strip. Falls back to `image`. */
+  thumb?: ProjectImage;
+  /** Optional short muted loop, shown instead of the image (not under reduced motion). */
+  video?: string;
+  /** Live site. Leave empty to hide the "View live" link. */
+  liveUrl?: string;
+  /** Source repository. Leave empty to hide the "Source code" link. */
+  sourceUrl?: string;
+  /** Shows an "In progress" label for work that isn't finished yet. */
   inProgress?: boolean;
 }
 
@@ -117,55 +127,60 @@ export const hero = {
 export const projects: Project[] = [
   {
     title: 'Visi',
-    screenshot: {
+    kind: 'Web app',
+    image: {
       src: visi,
       alt: 'Visi sandbox with a LeetCode Solution in the code editor and the visual canvas beside it',
-      width: 1720,
-      height: 956,
-      focus: '50% 0%',
+      // Wider than 16:10, so it's letterboxed; match the app's dark edges instead of white bars.
+      backdrop: '#0f111a',
     },
-    description: 'A LeetCode visualizer: paste an unmodified LeetCode Solution in Python, Java, or C++, run it on an example, and step through it line by line while arrays, hash maps, stacks, linked lists, trees, graphs, and the recursion call stack are drawn as they change. Each language has its own tracing adapter (sys.settrace with an AST rewrite, a rewriter on the JDK\'s parser, and a Clang LibTooling rewriter with a header-only C++ runtime), all writing one language-neutral JSON trace that the React frontend renders. Untrusted code runs in a locked-down Docker container under gVisor, and every trace is validated against a JSON Schema before the browser sees it.',
+    summary:
+      'A LeetCode visualizer: paste an unmodified LeetCode Solution in Python, Java, or C++, run it on an example, and step through it line by line while its data structures are drawn as they change.',
+    details:
+      "Arrays, hash maps, stacks, linked lists, trees, graphs, and the recursion call stack are all drawn. Each language has its own tracing adapter (sys.settrace with an AST rewrite, a rewriter on the JDK's parser, and a Clang LibTooling rewriter with a header-only C++ runtime), all writing one language-neutral JSON trace that the React frontend renders. Untrusted code runs in a locked-down Docker container under gVisor, and every trace is validated against a JSON Schema before the browser sees it.",
     stack: ['React', 'TypeScript', 'Vite', 'Framer Motion', 'Monaco', 'Python', 'FastAPI', 'Java', 'C++20', 'Clang LibTooling', 'Docker', 'gVisor', 'JSON Schema', 'GitHub Actions'],
-    href: 'https://visicode.dev',
-    hrefLabel: 'Live site',
-    repo: 'https://github.com/MatthewYu402/Visi',
-    inProgress: false,
+    liveUrl: 'https://visicode.dev',
+    sourceUrl: 'https://github.com/MatthewYu402/Visi',
   },
   {
     title: 'LeetCode Tracker',
-    screenshot: {
+    kind: 'Full-stack web app',
+    image: {
       src: leetcodeTracker,
       alt: 'LeetCode tracker home page with problems',
-      width: 1622,
-      height: 1283,
     },
-    description: 'Built a full-stack study tracker for LeetCode problems that records how each problem was solved, why the approach works, and which patterns and data structures it uses. Developed with React, TypeScript, Express, and SQLite, it includes filtering by difficulty and pattern, Markdown notes with LaTeX math, code storage with syntax highlighting, PDF uploads for handwritten notes, and review tracking for spaced revisits.',
+    summary:
+      'A full-stack study tracker for LeetCode problems that records how each problem was solved, why the approach works, and which patterns and data structures it uses.',
+    details:
+      'Developed with React, TypeScript, Express, and SQLite, it includes filtering by difficulty and pattern, Markdown notes with LaTeX math, code storage with syntax highlighting, PDF uploads for handwritten notes, and review tracking for spaced revisits.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'Drizzle ORM', 'Tailwind CSS', 'Vite'],
-    repo: 'https://github.com/MatthewYu402/LeetCode-Tracker',
-    inProgress: false,
+    sourceUrl: 'https://github.com/MatthewYu402/LeetCode-Tracker',
   },
   {
     title: 'Spotify KPI Dashboard',
-    description: 'A full-stack analytics dashboard that turns your personal Spotify Extended Streaming History into interactive highlights. It surfaces listening trends, top artists and tracks, average session length, discovery ratio, skip rates, and genre breakdowns, all filterable by week, month, year, or custom date range.',
-    stack: ['Python', 'Django', 'Typescript', 'React', 'PostgreSQL'],
-    repo: 'https://github.com/MatthewYu402/spotify-kpi-dashboard',
+    kind: 'Analytics dashboard',
+    // TODO: add a screenshot once there's something to show. Until then a placeholder frame is shown.
+    summary:
+      'A full-stack analytics dashboard that turns your personal Spotify Extended Streaming History into interactive highlights.',
+    details:
+      'It surfaces listening trends, top artists and tracks, average session length, discovery ratio, skip rates, and genre breakdowns, all filterable by week, month, year, or custom date range.',
+    stack: ['Python', 'Django', 'TypeScript', 'React', 'PostgreSQL'],
+    sourceUrl: 'https://github.com/MatthewYu402/spotify-kpi-dashboard',
     inProgress: true,
   },
   {
     title: 'CHIP-8 Emulator',
-    screenshot: {
+    kind: 'Emulator',
+    image: {
       src: chip8,
       alt: 'CHIP-8 emulator with text',
-      width: 957,
-      height: 475,
-      // The test ROM's text runs to the image's edges, so show it whole on a black screen.
-      fit: 'contain',
+      // The screenshot is a black screen, so letterbox it in black rather than white.
       backdrop: '#000',
     },
-    description: 'Developed a fully functional virtual machine interpreter for the CHIP-8 architecture from scratch. This project serves to be a deep dive into C++ object oriented design and low-level computer systems.',
+    summary: 'A fully functional virtual machine interpreter for the CHIP-8 architecture, developed from scratch.',
+    details: 'This project serves to be a deep dive into C++ object oriented design and low-level computer systems.',
     stack: ['C++20', 'SDL2', 'Make'],
-    repo: 'https://github.com/MatthewYu402/CHIP-8',
-    inProgress: false,
+    sourceUrl: 'https://github.com/MatthewYu402/CHIP-8',
   },
 ];
 
@@ -308,7 +323,7 @@ export const contact = {
   links: [
     { label: 'GitHub', href: 'https://github.com/MatthewYu402' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/matthew-yu-37b860222/' },
-    { label: 'Résumé', href: `${base}${encodeURI('resume-11-4-26.pdf')}` },
+    { label: 'Résumé', href: `${base}${encodeURI('resume-11-20-26.pdf')}` },
   ] satisfies Link[],
 };
 
